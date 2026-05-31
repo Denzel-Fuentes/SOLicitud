@@ -9,13 +9,13 @@ export default function V8_ManualReport() {
   const { addManualReport } = useApp()
 
   const [form, setForm] = useState({
-    client: '', phone: '', service: 'appsol', serviceName: 'Appsol',
+    client: '', phone: '', service: 'appsol', serviceName: 'AppSol',
     summary: '', playbook: '', priority: 'media',
     result: '', solution: '', observations: '', reason: '',
   })
   const [errors, setErrors] = useState({})
 
-  const SERVICE_NAMES = { appsol: 'Appsol', altoque: 'Al toque', solnet: 'Solnet Empresas', institucional: 'Página Institucional' }
+  const SERVICE_NAMES = { appsol: 'AppSol', altoke: 'Altoke', solnet: 'SolNet Empresas', institucional: 'Pagina Institucional' }
 
   function set(k, v) {
     setForm(f => {

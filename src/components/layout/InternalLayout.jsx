@@ -33,7 +33,7 @@ export default function InternalLayout({ children, role }) {
           <div className="flex items-center gap-3">
             <img src="/assets/logo.png" alt="BancoSol" className="w-8 h-8 object-contain" />
             <div>
-              <p className="text-white font-bold text-sm leading-none">SOLucion</p>
+              <p className="text-white font-bold text-sm leading-none">SOLicitud</p>
               <p className="text-brand-300 text-xs mt-0.5">
                 {role === 'callcenter' ? 'Call Center' : 'Desarrollo'}
               </p>

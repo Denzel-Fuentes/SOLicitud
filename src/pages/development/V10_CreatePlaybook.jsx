@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
 import { ArrowLeft, Plus, X, Save, BookOpen } from 'lucide-react'
 
-const SERVICE_NAMES = { appsol: 'Appsol', altoque: 'Al toque', solnet: 'Solnet Empresas', institucional: 'Página Institucional' }
+const SERVICE_NAMES = { appsol: 'AppSol', altoke: 'Altoke', solnet: 'SolNet Empresas', institucional: 'Pagina Institucional' }
 
 export default function V10_CreatePlaybook() {
   const navigate = useNavigate()

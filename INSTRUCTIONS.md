@@ -1,4 +1,4 @@
-<h1 align="center">SOLucion · Especificación funcional</h1>
+<h1 align="center">SOLicitud · Especificación funcional</h1>
 <p align="center">Sistema de gestión de incidentes de <strong>BancoSol</strong> — flujos y vistas de los tres actores</p>
 
 <p align="center">
@@ -7,7 +7,7 @@
   <img alt="Estado" src="https://img.shields.io/badge/estado-consolidado-FF9F32">
 </p>
 
-> **Qué es este documento.** Fuente única de verdad de los flujos de **SOLucion**: qué ve cada actor, cómo se relacionan entre sí y cómo viaja un caso de punta a punta. Sintetiza las tres especificaciones originales (Cliente, Call Center, Equipo de Desarrollo), unifica los nombres de estados y resuelve las ambigüedades. Nada del contenido funcional original se omite; sólo se elimina la repetición.
+> **Qué es este documento.** Fuente única de verdad de los flujos de **SOLicitud**: qué ve cada actor, cómo se relacionan entre sí y cómo viaja un caso de punta a punta. Sintetiza las tres especificaciones originales (Cliente, Call Center, Equipo de Desarrollo), unifica los nombres de estados y resuelve las ambigüedades. Nada del contenido funcional original se omite; sólo se elimina la repetición.
 
 ---
 
@@ -31,8 +31,8 @@
 
 | Término | Definición |
 |---|---|
-| **SOLucion** | La plataforma completa: páginas públicas del cliente + paneles internos de Call Center y Desarrollo. |
-| **SOLicitud** | El asistente de IA que atiende el chat del cliente en primera línea. Es un componente de SOLucion, no un actor humano. |
+| **SOLicitud** | La plataforma completa: páginas públicas del cliente + paneles internos de Call Center y Desarrollo. |
+| **SOLicitud** | El asistente de IA que atiende el chat del cliente en primera línea. Es un componente de SOLicitud, no un actor humano. |
 | **Servicios monitoreados** | Los 4 productos de BancoSol cubiertos: **Appsol**, **Al toque**, **Solnet Empresas**, **Página Institucional**. |
 | **Caso** | Cualquier incidencia reportada por un cliente, desde que abre el chat hasta su cierre. |
 | **Reporte** | Un caso que requiere seguimiento asíncrono del Equipo de Desarrollo. Es la forma estructurada de un caso no resuelto en vivo. |
@@ -417,7 +417,7 @@ Resumen de las reglas firmes del sistema y de cómo se resolvió cada punto ambi
 
 | Punto ambiguo en el original | Resolución adoptada |
 |---|---|
-| **Nombres "SOLucion" vs "SOLicitud"** usados indistintamente. | **SOLucion** = plataforma; **SOLicitud** = asistente de IA dentro del chat. Ver [§1](#g1). |
+| **Nombres "SOLicitud" vs "SOLicitud"** usados indistintamente. | **SOLicitud** = plataforma; **SOLicitud** = asistente de IA dentro del chat. Ver [§1](#g1). |
 | **El mismo reporte tenía estados distintos** según el actor (En revisión / Pendiente / Registrado / Completado…). | Un **único ciclo de vida** con tabla de mapeo por actor. El cliente sólo ve *En revisión* → *Resuelto*. Ver [§3](#g3). |
 | **No estaba claro el orden de escalamiento** ni cómo se conectaban los tres flujos (estaban descritos por separado). | Cadena explícita **IA → Call Center → Desarrollo** + entrada paralela por teléfono. Ver [§2](#g2). |
 | **Las tres "experiencias" del cliente** no se mapeaban a actores. | Experiencia 1 = resuelto en chat (IA *o* Call Center) · Experiencia 2 = Call Center atendiendo en vivo · Experiencia 3 = reporte hacia Desarrollo. |
@@ -433,4 +433,4 @@ Recuperar contraseña · adjuntar evidencia en los chats · "Cerrado por abandon
 
 ---
 
-<p align="center"><sub>SOLucion · Especificación funcional consolidada para <strong>BancoSol</strong>. Síntesis de los flujos de Cliente, Call Center y Equipo de Desarrollo.</sub></p>
+<p align="center"><sub>SOLicitud · Especificación funcional consolidada para <strong>BancoSol</strong>. Síntesis de los flujos de Cliente, Call Center y Equipo de Desarrollo.</sub></p>

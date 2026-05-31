@@ -40,10 +40,10 @@ export default function V9_Playbooks() {
         </div>
         <select className="input py-2 text-sm w-44" value={filterSvc} onChange={e => setFSvc(e.target.value)}>
           <option value="">Todos los servicios</option>
-          <option value="appsol">Appsol</option>
-          <option value="altoque">Al toque</option>
-          <option value="solnet">Solnet Empresas</option>
-          <option value="institucional">Página Institucional</option>
+          <option value="appsol">AppSol</option>
+          <option value="altoke">Altoke</option>
+          <option value="solnet">SolNet Empresas</option>
+          <option value="institucional">Pagina Institucional</option>
         </select>
         <select className="input py-2 text-sm w-36" value={filterStat} onChange={e => setFStat(e.target.value)}>
           <option value="">Todos los estados</option>

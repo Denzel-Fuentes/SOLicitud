@@ -9,7 +9,7 @@ const INITIAL_MESSAGES = (serviceName) => [
 ]
 
 export default function V4_AttentionPage() {
-  const { clientSession, reports } = useApp()
+  const { clientSession, reports, setReports } = useApp()
   const navigate = useNavigate()
 
   if (!clientSession) {
@@ -51,40 +51,73 @@ export default function V4_AttentionPage() {
 
   function simulateResolvedByAI() {
     const now = new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
-    setMessages(prev => [...prev,
-      { from: 'ai', text: 'He revisado tu caso y encontré la solución. Por favor sigue estos pasos: 1) Ve a Configuración > Aplicaciones > limpia la caché y datos de la app. 2) Vuelve a iniciar sesión. Esto debería resolver tu problema.', time: now },
-      { from: 'ai', text: 'Gracias por tu tiempo. Me alegra haber podido ayudarte. Estoy aquí para apoyarte cuando tengas cualquier problema con nuestros servicios.', time: now },
-    ])
-    setChatStatus('cerrado')
-    setChatOutcome('resuelto_ia')
+    setMessages(INITIAL_MESSAGES(clientSession.serviceName))
+    setTimeout(() => {
+      setMessages(prev => [...prev,
+        { from: 'ai', text: 'He revisado tu caso detalladamente y he aplicado una corrección a tu cuenta.', time: now },
+        { from: 'ai', text: 'El problema ha sido **resuelto satisfactoriamente**. Gracias por comunicarte, me alegra haber podido ayudarte con tu inconveniente.', time: now },
+        { from: 'ai', text: 'Si la atención fue de tu agrado, te invito a calificar mi servicio con 5 estrellas en la parte inferior. ¡Que tengas un excelente día!', time: now },
+      ])
+      setChatStatus('cerrado')
+      setChatOutcome('resuelto_ia')
+      setSurveyDone(false)
+      setRating(0)
+      setComment('')
+    }, 300)
   }
 
   function simulateEscalateToCC() {
     const now = new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
-    setMessages(prev => [...prev,
-      { from: 'ai', text: 'He intentado resolver tu problema pero necesito escalar tu caso para una atención más especializada.', time: now },
-      { from: 'ai', text: 'Tu caso continuará siendo atendido por un operario del call center para ayudarte con la resolución de tu problema.', time: now },
-    ])
-    setChatStatus('esperando_op')
-
+    setMessages(INITIAL_MESSAGES(clientSession.serviceName))
     setTimeout(() => {
-      setMessages(prev => [...prev, {
-        from: 'operator',
-        text: `Hola ${clientSession.name}, soy María del equipo de BancoSol. Voy a revisarte personalmente y encontraremos la solución.`,
-        time: new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' }),
-      }])
-      setChatStatus('con_operador')
-    }, 2000)
+      setMessages(prev => [...prev,
+        { from: 'ai', text: 'He recopilado la información, pero para resolver tu requerimiento transferiré nuestra conversación a un operador de Atención al Cliente.', time: now },
+        { from: 'ai', text: 'Un especialista leerá el contexto de esta charla en instantes y continuará asistiéndote.', time: now },
+      ])
+      setChatStatus('esperando_op')
+
+      setTimeout(() => {
+        setMessages(prev => [...prev, {
+          from: 'operator',
+          text: `Hola ${clientSession.name}, soy María, operadora del Call Center. He leído tu requerimiento con SOLicitud y te ayudaré personalmente a solucionarlo.`,
+          time: new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' }),
+        }])
+        setChatStatus('con_operador')
+      }, 2000)
+    }, 300)
   }
 
   function simulateReportGenerated() {
     const now = new Date().toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit' })
-    setMessages(prev => [...prev,
-      { from: 'ai', text: 'Tu caso fue registrado y está siendo atendido con máxima prioridad por el equipo del banco. Podrás consultar el estado de tu reporte y las actualizaciones de tu caso en la sección de reportes.', time: now },
-    ])
-    setChatStatus('cerrado')
-    setChatOutcome('reporte')
-    setActiveTab('reports')
+    setMessages(INITIAL_MESSAGES(clientSession.serviceName))
+    
+    setTimeout(() => {
+      // Inyectar el reporte real al contexto
+      const reportId = `RPT-${String(reports.length + 1).padStart(3, '0')}`;
+      
+      setReports(prev => [{
+        id: reportId,
+        client: clientSession.name,
+        phone: clientSession.phone,
+        service: clientSession.service,
+        serviceName: clientSession.serviceName,
+        status: 'en_revision',
+        devStatus: 'pendiente',
+        origin: 'chat',
+        priority: 'alta',
+        createdAt: new Date().toLocaleString('es-BO'),
+        summary: 'Reporte generado desde simulación de IA por escalamiento técnico avanzado.',
+      }, ...prev])
+
+      setMessages(prev => [...prev,
+        { from: 'ai', text: 'He escalado tu caso al Equipo del banco. Tu problema ha sido reportado de manera exitosa y será atendido con la máxima prioridad posible.', time: now },
+        { from: 'ai', text: `Hemos generado tu código de seguimiento: **${reportId}**.`, time: now },
+        { from: 'ai', text: 'Puedes consultar los avances de este reporte en la sección "Reportes".', time: now }
+      ])
+      setChatStatus('cerrado')
+      setChatOutcome('reporte')
+      // setActiveTab('reports') // Se omite para que el cliente pueda leer los mensajes primero
+    }, 300)
   }
 
   const isInputDisabled = chatStatus === 'cerrado'
@@ -244,22 +277,20 @@ export default function V4_AttentionPage() {
             )}
 
             {/* Demo controls */}
-            {chatStatus === 'activo' && (
-              <div className="px-4 py-3 bg-gray-50 border-t border-gray-100">
-                <p className="text-xs text-gray-400 mb-2 font-medium">🎮 Controles de demo — simular desenlace:</p>
-                <div className="flex flex-wrap gap-2">
-                  <button onClick={simulateResolvedByAI} className="text-xs bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg hover:bg-emerald-200 transition-colors font-medium">
-                    ✓ IA resuelve
-                  </button>
-                  <button onClick={simulateEscalateToCC} className="text-xs bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-200 transition-colors font-medium">
-                    → Escala a Call Center
-                  </button>
-                  <button onClick={simulateReportGenerated} className="text-xs bg-purple-100 text-purple-700 px-3 py-1.5 rounded-lg hover:bg-purple-200 transition-colors font-medium">
-                    📋 Genera reporte
-                  </button>
-                </div>
+            <div className="px-4 py-3 bg-gray-50 border-t border-gray-100">
+              <p className="text-xs text-gray-400 mb-2 font-medium">🎮 Controles de demo — simular desenlace:</p>
+              <div className="flex flex-wrap gap-2">
+                <button onClick={simulateResolvedByAI} className="text-xs bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-lg hover:bg-emerald-200 transition-colors font-medium">
+                  ✓ IA resuelve
+                </button>
+                <button onClick={simulateEscalateToCC} className="text-xs bg-blue-100 text-blue-700 px-3 py-1.5 rounded-lg hover:bg-blue-200 transition-colors font-medium">
+                  → Escala a Call Center
+                </button>
+                <button onClick={simulateReportGenerated} className="text-xs bg-purple-100 text-purple-700 px-3 py-1.5 rounded-lg hover:bg-purple-200 transition-colors font-medium">
+                  🏦 Escala a Equipo del banco
+                </button>
               </div>
-            )}
+            </div>
           </div>
         )}
 

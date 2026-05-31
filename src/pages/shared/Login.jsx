@@ -36,7 +36,7 @@ export default function Login() {
           {/* Header */}
           <div className="bg-brand-700 px-8 py-7 text-center">
             <img src="/assets/logo.png" alt="BancoSol" className="w-14 h-14 object-contain mx-auto mb-3" />
-            <h1 className="text-2xl font-extrabold text-white">SOLucion</h1>
+            <h1 className="text-2xl font-extrabold text-white">SOLicitud</h1>
             <p className="text-brand-200 text-sm mt-1">Panel interno · BancoSol</p>
           </div>
 
